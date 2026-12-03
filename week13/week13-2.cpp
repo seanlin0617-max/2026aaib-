@@ -1,24 +1,21 @@
-//week12-2.cpp
-#include <stdio.h>
-int a = 100,b = 200;
-void fun1()
-{
-  int b = 80;
-  printf("void fun1() a is: %d\n", a);
-  printf("void fun1() b is: %d\n", b);
-}
-void fun2()
-{
- b = 30;
-}
-int main()
-{
-  int a = 50;
-  printf("int main() a is: %d\n", a);
-  printf("int main() b is: %d\n", b);
-  fun1();
-
-  fun2();
-  printf("int main() a is: %d\n", a);
-  printf("int main() b is: %d\n", b);
-}
+//week13-2.cpp學習計畫 Math 第6題
+//LeetCode 67. Add Binary
+class Solution {
+public:
+    string addBinary(string a, string b) {
+        string ans;
+        int carry = 0;
+        int i = a.length()-1,j=b.length()-1;
+        while(i>=0 || j>=0){
+            if(i>=0&&a[i]=='1')carry+=1;
+            if(j>=0&&b[j]=='1')carry+=1;
+            if(carry%2==1)ans="1"+ans;
+            else          ans="0"+ans;
+            carry=carry/2;
+            i--;
+            j--;
+        }
+        if(carry)ans="1"+ans;
+        return ans;
+    }
+};

@@ -1,39 +1,18 @@
-//week13-4a.cpp SOIT106_ADVANCE_002
-#include <stdio.h>
-int gcd(int a, int b)
-{
- if(a==0)return b;
- if(b==0)return a;
- return gcd(b, a%b);
-}
-int main()
-{
- int a,b;
- scanf("%d%d", &a, &b);
- int ans = gcd(a,b);
- printf("%d %d\n",a/ans,b/ans);
-}
-//week13-4b.cpp SOIT107_ADVANCE_008_c_c++
+//week13-4.cppрweek13-3.cppэ
+//禟python tutorc++磅︽筁祘
 #include <iostream>
 using namespace std;
 
-int prime(int n)
-{
-  for(int i=2;i<n;i++){
-     if(n%i==0)return 0;
-  }
-  return 1;
+double myPow(double x, long long int n) {
+    cout << "瞷x:" << x << " 蛤n:" << n << "\n";
+    if (n==0) return 1;
+    if (n<0) return 1 / myPow(x, -n);
+    double half = myPow(x, n/2);
+    if (n%2==0) return half * half;
+    else return half * x * half;
 }
-int main(){
-  int n;cin>>n;
-  cout<<"["<<prime(n)<<"]";
-  return 0;
-}
-/* よ C++  main ㄧ计 单基 よ C  main ㄧ计
-int main(void){
-    int n;
-    scanf("%d", &n);
-    printf("[%d]", prime(n));
+
+int main() {
+    myPow(1, 2147483647);
     return 0;
 }
-*/

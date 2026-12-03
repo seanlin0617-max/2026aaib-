@@ -1,28 +1,45 @@
-//week13-1好玩的打地鼠
-//接續week12-1 week11-1程式
-//把gopher.png拉到程式裡
-PImage img;
-void setup() {
-  size(300, 400);
-  img = loadImage("gopher.png");
+//week13-1a.cpp SOIT108_Advance_011
+#include <stdio.h>
+int main()
+{
+  int N;
+  scanf("%d",&N);
+  int ss = N%60;
+  int mm = N/60%60;
+  int hh = N/60/60;
+  printf("%02d:%02d:%02d",hh,mm,ss);
 }
-int[][]a = {{0, 0, 0}, {0, 0, 0}, {0, 0, 0}};
-void draw() {
-  background(#FFFFF2);
-  if (frameCount%60==0) {
-    int i = int(random(3)), j =int(random(3));
-    a[i][j] = 60;
-  }
-  for (int i=0; i<3; i++) {
-    for (int j=0; j<3; j++) {
-      float x = j*100, y = i*100+100;
-      //if(i==0 && j==0) y += mouseY;
-      if (a[i][j]>0) {
-        a[i][j] -=1;
-        y -=100*sin(a[i][j]*PI/60);
-      }
-      image(img, x, y, 100, 100);
-    }
-    rect(0, 100+i*100, 300, 100);
-  }
+//week13-1b.cpp SOIT108_Advance_011
+#include <iostream>
+using namespace std;
+int main()
+{
+  int N;
+  cin >> N;
+  int ss = N % 60;
+  int mm = N /60%60;
+  int hh = N /60/60;
+  cout.fill('0');
+  cout.width(2);
+  cout <<hh<<":";
+
+  cout.fill('0');
+  cout.width(2);
+  cout <<mm<<":";
+
+  cout.fill('0');
+  cout.width(2);
+  cout <<ss;
+}
+//week13-1c.cpp SOIT108_Advance_011
+#include <iostream>
+using namespace std;
+int main()
+{
+  int N;
+  cin >> N;
+  int ss = N%60;
+  int mm = N/60%60;
+  int hh = N/60/60;
+  printf("%02d:%02d:%02d",hh,mm,ss);
 }
